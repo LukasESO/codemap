@@ -15,6 +15,27 @@ No API key, embedding service, or hosted database is required.
 - CLI queries for explanation and dependency paths
 - Zero third-party runtime dependencies
 - Symlinks and common generated/vendor directories ignored
+- Installable instructions for Claude, Codex, Cursor, Copilot, Gemini, and generic agents
+- MCP stdio server for AI clients
+
+## Agent integration
+
+```bash
+codemap install claude
+codemap install codex
+codemap install cursor
+codemap install copilot
+codemap install gemini
+codemap install generic
+```
+
+For MCP-compatible assistants:
+
+```bash
+codemap install mcp
+# or run directly:
+codemap-mcp
+```
 
 ## Install
 

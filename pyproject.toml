@@ -13,6 +13,7 @@ dependencies = []
 
 [project.scripts]
 codemap = "codemap.cli:main"
+codemap-mcp = "codemap.mcp:main"
 
 [tool.setuptools.packages.find]
 include = ["codemap*"]

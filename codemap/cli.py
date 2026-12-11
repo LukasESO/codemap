@@ -58,12 +58,33 @@ def build_parser() -> argparse.ArgumentParser:
     path.add_argument("source")
     path.add_argument("target")
     path.add_argument("-g", "--graph", default="codemap-out")
+
+    install = sub.add_parser("install", help="install codemap instructions for an AI assistant")
+    install.add_argument(
+        "platform",
+        nargs="?",
+        choices=("generic", "claude", "codex", "cursor", "copilot", "gemini", "mcp"),
+        default="generic",
+    )
+    install.add_argument("--root", default=".")
+    sub.add_parser("mcp", help="run the codemap MCP stdio server")
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
+        if args.command == "mcp":
+            from .mcp import main as mcp_main
+            return mcp_main([])
+
+        if args.command == "install":
+            from .agent import install
+            installed = install(Path(args.root), args.platform)
+            for path in installed:
+                print(f"Installed {path}")
+            return 0
+
         if args.command == "scan":
             root = Path(args.root)
             graph = scan(root)

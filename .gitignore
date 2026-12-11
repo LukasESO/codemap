@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 codemap-out/
 *.egg-info/
+.pytest_cache/
+__pycache__/
